@@ -31,9 +31,9 @@ HireReady AI is a career-readiness job portal built with **MongoDB, Express, Rea
 |---|---|
 | Frontend | React, Vite, React Router, Axios, plain CSS |
 | Backend | Node.js, Express, Mongoose, JWT, bcryptjs, Multer |
-| Database | MongoDB (local or Atlas) |
-| Resume parsing | `pdf-parse`, `mammoth` |
-| AI | Gemini REST API (optional; the key stays on the server) |
+| Database | MongoDB Atlas |
+| Resume parsing | `pdf-parse |
+| AI | Gemini REST API  |
 
 ## Architecture
 ```text
@@ -50,7 +50,7 @@ Main data: users, jobs, applications, resume/code analysis reports, assessment q
 ## Requirements
 - Node.js 18 or newer
 - MongoDB: a local instance or a MongoDB Atlas connection string
-- Optional: a Gemini API key (free keys are available from Google AI Studio)
+- Optional: a Gemini API key 
 
 ## Setup
 1. **Create a MongoDB database** in MongoDB Atlas and copy its connection string.
