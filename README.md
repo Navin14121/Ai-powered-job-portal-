@@ -53,18 +53,17 @@ Main data: users, jobs, applications, resume/code analysis reports, assessment q
 - Optional: a Gemini API key (free keys are available from Google AI Studio)
 
 ## Setup
-1. **Create a MongoDB database** in MongoDB Atlas (free tier) or locally, and copy its connection string.
-2. **Configure the backend.** Copy `backend/.env.example` to `backend/.env` and set your own values:
+1. **Create a MongoDB database** in MongoDB Atlas and copy its connection string.
+2. **Configure the backend.** Copy to `backend/.env` and set your own values:
    ```env
    PORT=5000
    MONGO_URI=mongodb+srv://<db-user>:<db-password>@<cluster-host>/hireready
    JWT_SECRET=<a-long-random-string>
    GEMINI_API_KEY=<your-gemini-api-key>
    ```
-   - For a local MongoDB use `MONGO_URI=mongodb://127.0.0.1:27017/hireready`.
    - `GEMINI_API_KEY` is optional; without it the app returns fallback feedback.
    - **Never commit `.env`**, and never paste real keys into the README, code or screenshots.
-3. **Install dependencies** (run each in its own folder):
+3. **Install dependencies**:
    ```bash
    cd backend
    npm install
@@ -88,7 +87,7 @@ Open the URL printed by Vite (normally http://localhost:5173). The frontend prox
 ## Demo workflow
 1. Register a **candidate** account and sign in.
 2. Browse **Find jobs** and apply.
-3. Open **Resume AI**, upload a PDF/DOCX and optionally paste a job description.
+3. Open **Resume AI**, upload a PDF/DOCX and paste a job description.
 4. Open **Code AI**, choose a language and request a review.
 5. Open **Assessments** and complete the 5-minute quiz.
 6. Register a second account as a **recruiter**, post a job, then review and update applications.
@@ -108,18 +107,17 @@ Open the URL printed by Vite (normally http://localhost:5173). The frontend prox
 - Resume uploads accept PDF and DOCX only, up to 5 MB.
 - Gemini is called only from the backend, so the API key never reaches the browser.
 - Without a Gemini key, the app returns deterministic fallback feedback instead of failing.
-- Code submitted to the analyzer is treated as text and is **never executed**.
 - Assessment answers are checked on the server.
 
-## Testing checklist
-Manual test plan for the main workflows (tick each one after you have run it):
-- [ ] Candidate can register, log in and keep the session after a refresh.
-- [ ] Recruiter can create a job; a candidate cannot.
-- [ ] Candidate can apply once per job (a second attempt is rejected).
-- [ ] Recruiter can update an application's status.
-- [ ] PDF/DOCX upload rejects unsupported and oversized files.
-- [ ] Resume and code reports are saved and appear in the history.
-- [ ] Assessment auto-submits at five minutes and is scored on the server.
+## Testing 
+ test plan for the main workflows :
+-  Candidate can register, log in and keep the session after a refresh.
+-  Recruiter can create a job; a candidate cannot.
+-  Candidate can apply once per job (a second attempt is rejected).
+-  Recruiter can update an application's status.
+-  PDF/DOCX upload rejects unsupported and oversized files.
+-  Resume and code reports are saved and appear in the history.
+-  Assessment auto-submits at five minutes and is scored on the server.
 
 ## Known limitations
 - The ATS score is an **estimate** based on extracted text and keyword overlap, not a score from a real ATS vendor.
@@ -131,19 +129,18 @@ Manual test plan for the main workflows (tick each one after you have run it):
 
 ## AI development experience (Code0)
 
-**Tool:** Code0 [add version or plan name]
+**Tool:** Code0
 
 ### How I used Code0
-I gave Code0 a prompt describing the project: a MERN job portal with an AI resume analyzer, an AI code analyzer, five-minute micro-assessments, JWT authentication with candidate and recruiter roles, dashboards, job search, applications and saved reports. Code0 produced a development plan (see [`docs/code0-plan.md`](docs/code0-plan.md)) and started building the project. My Code0 tokens ran out before the work was finished, so I [describe how you completed and tested the rest].
+I gave Code0 a prompt describing the project: a MERN job portal with an AI resume analyzer, an AI code analyzer, five-minute micro-assessments, JWT authentication with candidate and recruiter roles, dashboards, job search, applications and saved reports. Code0 produced a development plan (see [`docs/code0-plan.md`](docs/code0-plan.md)) and started building the project. My Code0 tokens ran out before the work was finished.
 
 ### Specific tasks where I used Code0
-1. **Planning and architecture:** I asked for a plan for the whole portal. Code0 proposed the folder structure, the MERN stack decisions, the roles, the data collections, the risks (key exposure, file-parsing errors, CORS/auth mistakes, AI cost) and a verification checklist. I [reviewed it and changed ...].
+1. **Planning and architecture:** I asked for a plan for the whole portal. Code0 proposed the folder structure, the MERN stack decisions, the roles, the data collections, the risks  and a verification checklist.
 2. **Backend API:** Code0 generated [the Express server, MongoDB connection, Mongoose models and routes for auth, jobs, resumes, code review and assessments]. I [tested / fixed ...].
-3. **Authentication and roles:** Code0 [implemented JWT login/registration with hashed passwords and candidate/recruiter roles]. I [verified ...].
-4. **React frontend:** Code0 [created the sign-in, candidate dashboard, Resume AI, Code AI and Assessment pages]. I [adjusted ...].
-5. **AI integration and resume parsing:** Code0 [wired Gemini on the backend so the key stays server-side, and added PDF/DOCX text extraction]. I [checked ...].
+3. **Authentication and roles:** Code0 [implemented JWT login/registration with hashed passwords and candidate/recruiter roles].
+4. **React frontend:** Code0 [created the sign-in, candidate dashboard, Resume AI, Code AI and Assessment pages]. 
+5. **AI integration and resume parsing:** Code0 [wired Gemini on the backend so the key stays server-side, and added PDF/DOCX text extraction]. I [checked] 
 
 ### What I did myself
 - [Set up MongoDB and the `.env` file, and ran the backend and frontend locally]
-- [A bug I found and fixed, with one concrete example]
 - [Workflows I tested manually: register, apply to a job, upload a resume, run a code review, finish an assessment]
